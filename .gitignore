@@ -3,3 +3,9 @@ dist/
 .vite/
 *.local
 .DS_Store
+# Automatically generated blog files
+/articles/
+/writing/
+/public/article-data/
+/public/sitemap.xml
+/public/rss.xml

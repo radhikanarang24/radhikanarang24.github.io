@@ -1,12 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { resolve } from "node:path";
-import { readdirSync } from "node:fs";
+import { generateBlog } from "./scripts/generate-blog";
+const blog = generateBlog(process.cwd());
 export default defineConfig({
-  base: "/", // user site: radhikanarang24.github.io; use /repository-name/ for a project site
-  plugins: [react()],
-  build: { rollupOptions: { input: {
-    home: resolve(process.cwd(), "index.html"),
-    ...Object.fromEntries(readdirSync(resolve(process.cwd(), "articles"), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => [d.name, resolve(process.cwd(), "articles", d.name, "index.html")]))
-  } } }
+  base: "/", // root GitHub Pages user site
+  plugins: [react(), {
+    name: "portfolio-blog-index",
+    resolveId(id) { if (id === "virtual:blog-index") return "\0virtual:blog-index"; },
+    load(id) { if (id === "\0virtual:blog-index") return `export const articles = ${JSON.stringify(blog.summaries)};`; }
+  }],
+  build: { rollupOptions: { input: blog.inputs } }
 });

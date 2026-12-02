@@ -1,19 +1,11 @@
-import { SiteImage } from "../components/SiteImage";
-import { DiagramFallback } from "../components/DiagramFallback";
+import { articles } from "../lib/articles";
+import { ArticleGrid } from "./blog/ArticleGrid";
 import { siteUrl } from "../lib/paths";
-
 export function Writing() {
-  return (
-  <section className={"section"} id={"writing"}>
-    <div className={"sectionhead"}>
-      <h2>{"Writing"}</h2>
-    </div>
-    <div className={"articles"}>
-      <a aria-label={"Read Designing Reliable Event-Driven Systems with Kafka"} className={"article published-article"} data-post={"designing-reliable-event-driven-systems-with-kafka"} href={siteUrl("articles/designing-reliable-event-driven-systems-with-kafka/")}><div className={"art article-cover"}><DiagramFallback className="cover-fallback" kind="events" /><SiteImage alt={"Event-driven systems with Kafka"} className={"original-cover loaded"} decoding={"async"} loading={"eager"} src={siteUrl("assets/images/covers/designing-reliable-event-driven-systems-with-kafka.webp")} /></div><div className={"article-bottom"}><div className={"article-detail"}><div className={"label"}>{"Distributed Systems"}</div><h4>{"Designing Reliable Event-Driven Systems with Kafka"}</h4><p>{"Exploring reliable event delivery with Kafka, from transactional outbox and idempotency to retries, ordering and consumer lag."}</p></div><span aria-hidden={"true"} className={"article-arrow"}>{"→"}</span></div></a>
-      <a aria-label={"Read Caching at Scale: Beyond Cache Hits and Misses"} className={"article published-article"} data-post={"caching-at-scale-beyond-cache-hits-and-misses"} href={siteUrl("articles/caching-at-scale-beyond-cache-hits-and-misses/")}><div className={"art article-cover"}><DiagramFallback className="cover-fallback" kind="graph" /><SiteImage alt={"Caching: performance, consistency and scalability"} className={"original-cover loaded"} decoding={"async"} loading={"eager"} src={siteUrl("assets/images/covers/caching-at-scale-beyond-cache-hits-and-misses.webp")} /></div><div className={"article-bottom"}><div className={"article-detail"}><div className={"label"}>{"Distributed Systems"}</div><h4>{"Caching at Scale: Beyond Cache Hits and Misses"}</h4><p>{"Exploring distributed caching through consistency, invalidation, cache stampedes, hot keys, eviction and failure recovery."}</p></div><span aria-hidden={"true"} className={"article-arrow"}>{"→"}</span></div></a>
-      <a aria-label={"Read Movie Ticket Booking System - Low Level Design"} className={"article published-article"} data-post={"movie-ticket-booking-system-low-level-design"} href={siteUrl("articles/movie-ticket-booking-system-low-level-design/")}><div className={"art article-cover"}><DiagramFallback className="cover-fallback" kind="queue" /><SiteImage alt={""} className={"original-cover"} decoding={"async"} loading={"lazy"} src={"https://cdn.hashnode.com/res/hashnode/image/upload/v1650051186890/XOUJvQ6Xd.png"} /></div><div className={"article-bottom"}><div className={"article-detail"}><div className={"label"}>{"System Design"}</div><h4>{"Movie Ticket Booking System - Low Level Design"}</h4><p>{"Designing a movie ticket booking system, from requirements and class relationships to seat selection, payments and concurrent bookings."}</p></div><span aria-hidden={"true"} className={"article-arrow"}>{"→"}</span></div></a>
-      <a aria-label={"Read Transaction Isolation Levels in DBMS"} className={"article published-article"} data-post={"transaction-isolation-levels-in-dbms"} href={siteUrl("articles/transaction-isolation-levels-in-dbms/")}><div className={"art article-cover"}><DiagramFallback className="cover-fallback" kind="graph" /><SiteImage alt={""} className={"original-cover"} decoding={"async"} loading={"lazy"} src={"https://cdn.hashnode.com/res/hashnode/image/upload/v1649599565299/mFii82hVh.jpeg"} /></div><div className={"article-bottom"}><div className={"article-detail"}><div className={"label"}>{"Databases"}</div><h4>{"Transaction Isolation Levels in DBMS"}</h4><p>{"Understanding dirty reads, non-repeatable reads and phantom reads, and how transaction isolation levels balance consistency and concurrency."}</p></div><span aria-hidden={"true"} className={"article-arrow"}>{"→"}</span></div></a>
-    </div>
-  </section>
-  );
+  return <section className="section" id="writing">
+    <div className="sectionhead"><h2>Writing</h2></div>
+    <p>Exploring software engineering, system design and the challenges of building reliable systems.</p>
+    <ArticleGrid articles={articles.slice(0, 4)} />
+    {articles.length > 4 && <a className="view-all" href={siteUrl("writing/")}>View all articles →</a>}
+  </section>;
 }
